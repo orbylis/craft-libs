@@ -18,6 +18,7 @@ mod content_controls;
 mod custom_xml;
 mod default_size;
 mod drawing_payload;
+mod drop_cap;
 mod east_asian_lang;
 mod east_asian_layout;
 mod element_budget;
