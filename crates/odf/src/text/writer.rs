@@ -1210,7 +1210,9 @@ impl Writer {
             let (align, pct) = self.table_looks.get(i).copied().unwrap_or_default();
             let brk = if self.table_breaks.get(i).copied().unwrap_or(false) { " fo:break-before=\"page\"" } else { "" };
             let rtl = self.table_dirs.get(i).copied().unwrap_or(false);
-            let align = tables::odf_align(align, pct.is_some(), rtl);
+            // A floating table is as wide as its columns, not filling the margins.
+            let floating = self.table_floats.get(i).is_some_and(Option::is_some);
+            let align = tables::odf_align(align, pct.is_some() || floating, rtl);
             let rel = pct.map(|p| format!(" style:rel-width=\"{}%\"", (p * 100.0).round() / 100.0)).unwrap_or_default();
             let float = self
                 .table_floats
