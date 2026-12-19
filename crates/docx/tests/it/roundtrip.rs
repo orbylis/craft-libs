@@ -68,6 +68,7 @@ fn every_char_prop_round_trips() {
     let all = CharProps {
         // Read and written on line breaks only (break_clear.rs); this text has none.
         break_clear: None,
+        cnf_style: None,
         style: Some("Strong".into()),
         font: Some("Georgia".into()),
         // Theme slots naming Georgia in the document's theme (set below).
@@ -168,6 +169,7 @@ fn every_char_prop_round_trips() {
 fn every_para_prop_round_trips() {
     let b = Border { style: BorderStyle::Double, width: 0.75, color: Some(Rgb(9, 8, 7)), space: 4.0 };
     let pp = ParaProps {
+        cnf_style: None,
         style: Some("Heading1".into()),
         align: Some(Align::Justify),
         kashida: Some(Kashida::Medium),

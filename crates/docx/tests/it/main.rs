@@ -8,6 +8,7 @@ mod border_lines;
 mod break_clear;
 mod cell_margin_inheritance;
 mod char_units;
+mod cnf_style;
 mod citations;
 mod comment_links;
 mod comment_reference_style;
