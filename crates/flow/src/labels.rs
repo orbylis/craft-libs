@@ -74,6 +74,7 @@ mod tests {
                 Num { id: 2, abstract_id: 1, ..Default::default() },
                 Num { id: 3, abstract_id: 1, ..Default::default() },
             ],
+            ..Default::default()
         });
         let heading = |text: &str, style: &str| {
             let mut p = Paragraph::with_text(text, CharProps::default());
@@ -137,6 +138,7 @@ mod tests {
                 ..Default::default()
             }],
             nums: vec![Num { id: 1, abstract_id: 0, ..Default::default() }],
+            ..Default::default()
         });
         let mut p = Paragraph::with_text("alpha", CharProps::default());
         p.props.numbering = Some(NumRef { num: 1, level: 0 });
