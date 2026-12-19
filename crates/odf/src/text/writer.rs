@@ -83,6 +83,8 @@ pub(super) const NS: &str = concat!(
     "xmlns:script=\"urn:oasis:names:tc:opendocument:xmlns:script:1.0\" ",
     "xmlns:dom=\"http://www.w3.org/2001/xml-events\" ",
     "xmlns:loext=\"urn:org:documentfoundation:names:experimental:office:xmlns:loext:1.0\" ",
+    // Our own: what ODF has no attribute for. Other applications ignore it.
+    "xmlns:craft=\"urn:storytold:craft:xmlns:table:1.0\" ",
     "office:version=\"1.3\""
 );
 
@@ -257,6 +259,8 @@ pub(super) struct Writer {
     table_spaces: Vec<[Option<f32>; 2]>,
     /// Whether each table's columns run right to left (`style:writing-mode`, §20.404.7).
     table_dirs: Vec<bool>,
+    /// Where each table floats, by table.
+    table_floats: Vec<Option<craft_wordmodel::props::TableFloat>>,
     /// Row styles: their `style:table-row-properties` attributes.
     row_styles: Vec<String>,
     /// The master page (and page-number restart) each table in `tables` starts.
@@ -1208,6 +1212,13 @@ impl Writer {
             let rtl = self.table_dirs.get(i).copied().unwrap_or(false);
             let align = tables::odf_align(align, pct.is_some(), rtl);
             let rel = pct.map(|p| format!(" style:rel-width=\"{}%\"", (p * 100.0).round() / 100.0)).unwrap_or_default();
+            let float = self
+                .table_floats
+                .get(i)
+                .and_then(Option::as_ref)
+                .and_then(|f| serde_json::to_string(f).ok())
+                .map(|v| format!(" craft:float=\"{}\"", x(&v)))
+                .unwrap_or_default();
             let space: String = ["fo:margin-top", "fo:margin-bottom"]
                 .iter()
                 .zip(self.table_spaces.get(i).copied().unwrap_or_default())
@@ -1217,7 +1228,7 @@ impl Writer {
             // turn a table written left to right.
             let dir = if rtl { " style:writing-mode=\"rl-tb\"" } else { " style:writing-mode=\"lr-tb\"" };
             s.push_str(&format!(
-                "<style:style style:name=\"Table{tn}\" style:family=\"table\"{master}><style:table-properties style:width=\"{}\"{rel} table:align=\"{align}\"{space}{number}{brk}{dir}/></style:style>",
+                "<style:style style:name=\"Table{tn}\" style:family=\"table\"{master}><style:table-properties style:width=\"{}\"{rel} table:align=\"{align}\"{space}{number}{brk}{dir}{float}/></style:style>",
                 pt(total)
             ));
             for (c, w) in widths.iter().enumerate() {

@@ -1684,8 +1684,10 @@ impl Body<'_> {
         // is where a right-to-left table starts, at the right).
         let align = align.map(|al| al.visual(rtl));
         let extra =
-            model::TableExtra { align, width: None, width_pct, heights: Vec::new(), keep_rows: Vec::new(), fixed: true, space, header_rows: 0, rtl };
+            model::TableExtra { align, width: None, width_pct, heights: Vec::new(), keep_rows: Vec::new(), fixed: true, space, header_rows: 0, rtl, float: None };
         let background = get(a, "table:style-name").and_then(|s| self.styles.table_background(s));
+        let float = get(a, "table:style-name").and_then(|s| self.styles.table_float(s));
+        let extra = model::TableExtra { float, ..extra };
         self.tables.push(TableB {
             rows: Vec::new(),
             row: Vec::new(),

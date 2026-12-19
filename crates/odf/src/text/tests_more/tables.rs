@@ -775,3 +775,18 @@ fn a_discarded_empty_row_leaves_its_properties_behind() {
     assert_eq!(extra.heights[last], Some((18.0, false)), "the last row keeps its own height");
     assert!(!extra.keep_rows[last], "and not the discarded row's keep flag");
 }
+
+/// A floating table comes back floating, where it was (ODF has no floating table of its own).
+#[test]
+fn a_floating_table_keeps_its_place_through_odt() {
+    use craft_wordmodel::para::Anchor;
+    use craft_wordmodel::props::TableFloat;
+    let mut d = Document::from_text("after");
+    let mut t = craft_wordmodel::table::Table::new(1, 2, 400.0);
+    let float = TableFloat { h_rel: Anchor::Page, x: 54.05, y: 7.0, dist: [9.0, 0.0, 9.0, 0.0], ..TableFloat::default() };
+    t.props.float = Some(float.clone());
+    d.body.insert(0, std::sync::Arc::new(Block::Table(t)));
+    let back = import(&export(&d).unwrap()).unwrap();
+    let t = back.body.iter().find_map(|b| if let Block::Table(t) = &**b { Some(t.clone()) } else { None }).expect("a table");
+    assert_eq!(t.props.float, Some(float));
+}

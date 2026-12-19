@@ -173,6 +173,7 @@ impl Writer {
         let first = t.rows.first().and_then(|r| r.first()).and_then(|c| c.blocks.first());
         self.table_spaces.push(t.extra.as_ref().map(|x| x.space).unwrap_or_default());
         self.table_dirs.push(t.extra.as_ref().is_some_and(|x| x.rtl));
+        self.table_floats.push(t.extra.as_ref().and_then(|x| x.float));
         self.table_breaks.push(matches!(first, Some(FBlock::Para(p)) if p.page_break));
         self.table_starts.push(self.master.take());
         let tn = format!("{}{}", self.prefix, self.tables.len());
