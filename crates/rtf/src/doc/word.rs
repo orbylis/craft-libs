@@ -228,9 +228,10 @@ impl Reader {
             // precedence. `\ltrrow` is the default, which `\trowd` already set: it doesn't
             // undo a `\taprtl` in the same row.
             "taprtl" | "rtlrow" => self.row_rtl = true,
-            "tphpg" | "tphmrg" | "tphcol" | "tpvpg" | "tpvmrg" | "tpvpara" | "tposx" | "tposy" | "tposnegx"
-            | "tposnegy" | "tposxl" | "tposxc" | "tposxr" | "tposyt" | "tposyc" | "tposyb" | "tdfrmtxtLeft"
-            | "tdfrmtxtTop" | "tdfrmtxtRight" | "tdfrmtxtBottom" => self.table_position_word(w, pv),
+            "tphpg" | "tphmrg" | "tphcol" | "tpvpg" | "tpvmrg" | "tpvpara" | "tposx" | "tposy" | "tposnegx" | "tposnegy" | "tposxl" | "tposxc"
+            | "tposxr" | "tposyt" | "tposyc" | "tposyb" | "tdfrmtxtLeft" | "tdfrmtxtTop" | "tdfrmtxtRight" | "tdfrmtxtBottom" => {
+                self.table_position_word(w, pv)
+            }
             "clvmgf" => self.def_cur.vmerge = 1,
             "clvmrg" => self.def_cur.vmerge = 2,
             "clmgf" => self.def_cur.hmerge = 1,

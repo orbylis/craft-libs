@@ -3053,8 +3053,10 @@ fn a_letterhead_keeps_its_logo_header_footer_and_spacing() {
     use craft_wordmodel::para::{Anchor, Float, Wrap};
     use craft_wordmodel::{Block, InlineObject, PartKind, Pos, StoryRef};
 
-    let mut d = import(br"{\rtf1\ansi{\header \pard Head\par}{\footer \pard Page {\field{\*\fldinst{PAGE}}{\fldrslt 1}}\par}
-\pard Title\par\trowd\trhdr\cellx4000\pard\intbl To:\cell\row\pard end\par}")
+    let mut d = import(
+        br"{\rtf1\ansi{\header \pard Head\par}{\footer \pard Page {\field{\*\fldinst{PAGE}}{\fldrslt 1}}\par}
+\pard Title\par\trowd\trhdr\cellx4000\pard\intbl To:\cell\row\pard end\par}",
+    )
     .unwrap();
     Arc::make_mut(&mut d.styles).default_para.space_after = Some(10.0);
     let mut png = Vec::new();

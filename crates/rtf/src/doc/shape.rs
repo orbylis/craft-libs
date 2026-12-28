@@ -156,8 +156,10 @@ impl Reader {
                 }
                 _ => false,
             },
-            "shprslt" if self.shape.as_deref().is_some_and(|s| s.read && depth == s.shp_depth + 1)
-                || (self.shape.is_none() && self.shape_read_at.is_some_and(|d| d + 1 == depth)) => {
+            "shprslt"
+                if self.shape.as_deref().is_some_and(|s| s.read && depth == s.shp_depth + 1)
+                    || (self.shape.is_none() && self.shape_read_at.is_some_and(|d| d + 1 == depth)) =>
+            {
                 self.st.dest = Dest::Skip;
                 true
             }

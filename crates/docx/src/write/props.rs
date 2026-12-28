@@ -1,8 +1,8 @@
 //! Property writers, in ECMA-376 schema element order.
 
 use craft_wordmodel::props::{
-    Align, Border, BorderStyle, Borders, CellProps, CharProps, CnfStyle, EastAsianLayout, HeightRule, Highlight, Kashida, LineSpacing, ParaProps, RowProps,
-    TabAlign, TabLeader, TableFloat, TableLook, TableProps, TextColor, ThemeFont, VAlign, VMerge, VertAlign,
+    Align, Border, BorderStyle, Borders, CellProps, CharProps, CnfStyle, EastAsianLayout, HeightRule, Highlight, Kashida, LineSpacing, ParaProps,
+    RowProps, TabAlign, TabLeader, TableFloat, TableLook, TableProps, TextColor, ThemeFont, VAlign, VMerge, VertAlign,
 };
 
 use crate::units::{n, twips};
@@ -684,7 +684,16 @@ pub fn trpr(w: &mut W, r: &RowProps, changes: &TableChanges) {
     let change = changes.format.as_ref().zip(r.fmt_change.as_ref());
     let gaps = r.grid_before > 0 || r.grid_after > 0 || r.w_before.is_some() || r.w_after.is_some();
     let own = r.cell_spacing.is_some() || r.align.is_some();
-    if r.height.is_none() && !r.header && !r.cant_split && !gaps && !own && r.cnf_style.is_none() && change.is_none() && changes.ins.is_none() && changes.del.is_none() {
+    if r.height.is_none()
+        && !r.header
+        && !r.cant_split
+        && !gaps
+        && !own
+        && r.cnf_style.is_none()
+        && change.is_none()
+        && changes.ins.is_none()
+        && changes.del.is_none()
+    {
         return;
     }
     w.open("w:trPr", &[]);

@@ -21,7 +21,8 @@ impl Writer<'_> {
                 head.props.keep_next = Some(true);
                 // As Word sets a drop cap's frame: on the baseline, at the height the file gave.
                 head.props.text_alignment = Some(craft_wordmodel::props::TextAlignment::Baseline);
-                head.props.line_spacing = p.props.drop_cap_line.filter(|h| h.is_finite() && *h > 0.0).map(craft_wordmodel::props::LineSpacing::Exactly);
+                head.props.line_spacing =
+                    p.props.drop_cap_line.filter(|h| h.is_finite() && *h > 0.0).map(craft_wordmodel::props::LineSpacing::Exactly);
                 // The letter's own font goes on its run (`w:rFonts`).
                 if let Some(f) = p.props.drop_cap_font.as_ref().filter(|f| !f.trim().is_empty()) {
                     for r in &mut head.runs {

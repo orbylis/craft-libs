@@ -1683,8 +1683,18 @@ impl Body<'_> {
         // ODF's `table:align` is the page's side (§20.300); the model's is the table's own (left
         // is where a right-to-left table starts, at the right).
         let align = align.map(|al| al.visual(rtl));
-        let extra =
-            model::TableExtra { align, width: None, width_pct, heights: Vec::new(), keep_rows: Vec::new(), fixed: true, space, header_rows: 0, rtl, float: None };
+        let extra = model::TableExtra {
+            align,
+            width: None,
+            width_pct,
+            heights: Vec::new(),
+            keep_rows: Vec::new(),
+            fixed: true,
+            space,
+            header_rows: 0,
+            rtl,
+            float: None,
+        };
         let background = get(a, "table:style-name").and_then(|s| self.styles.table_background(s));
         let float = get(a, "table:style-name").and_then(|s| self.styles.table_float(s));
         // A floating table is placed by its float, so the `left` written for its width isn't
